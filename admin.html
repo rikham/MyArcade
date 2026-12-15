@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Admin · My arcade</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+.band{background:var(--sun);color:#14161f}
+.band .wrap{padding-block:28px}
+.band h1{font-size:clamp(30px,5vw,44px)}
+.band p{margin:10px 0 0;max-width:60ch}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;padding-block:28px 56px;align-items:start}
+@media(max-width:860px){.cols{grid-template-columns:1fr}}
+.panel{display:grid;gap:14px;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:18px}
+.panel h2{font-size:20px}
+label{display:grid;gap:6px;font-weight:500;font-size:15px}
+label small,.note{color:var(--soft);font-weight:400;font-size:14px}
+input[type=text],input[type=password],textarea{border:2px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;padding:10px 12px;min-height:46px;width:100%}
+textarea{min-height:90px;resize:vertical}
+textarea.code{font:13px/1.4 ui-monospace,monospace;min-height:140px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.chk{display:flex;align-items:center;gap:8px;font-weight:400}
+.chk input{width:20px;height:20px}
+.tabs,.row,.swatches{display:flex;gap:8px;flex-wrap:wrap}
+.sw{width:44px;height:44px;border-radius:10px;padding:0;border:3px solid transparent}
+.sw[aria-pressed=true]{border-color:var(--ink)}
+.status{font-size:14px;color:var(--soft);min-height:1.2em}
+.status.err{color:var(--red)}
+.status.ok{color:#13a36b}
+.item{display:flex;align-items:center;gap:12px;border:2px solid var(--line);border-radius:12px;padding:8px;flex-wrap:wrap}
+.item .th{width:56px;height:40px;border-radius:8px;flex:none;display:grid;place-items:center;color:#fff;font-family:Silkscreen,monospace;background-size:cover;background-position:center}
+.item .n{flex:1 1 140px}
+.item b{display:block;font-size:15px}
+.item span{font-size:13px;color:var(--soft)}
+.item button{min-height:40px;padding:0 12px}
+.item.confirm{border-color:var(--red)}
+.list{display:grid;gap:10px}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="logo px" href="./"><i></i>My arcade</a>
+  <a class="btn sunbtn" href="./">View site</a>
+</div></header>
+<section class="band"><div class="wrap">
+  <h1>Admin</h1>
+  <p>Add, edit and remove games. Changes are committed straight to your GitHub repo and show up on the site after GitHub Pages rebuilds (usually under a minute).</p>
+</div></section>
+
+<main class="wrap cols">
+  <div style="display:grid;gap:24px">
+    <form class="panel" id="conn">
+      <h2>Connect to GitHub</h2>
+      <div class="two">
+        <label>Owner<input type="text" id="cOwner" placeholder="your-username" required autocomplete="off"></label>
+        <label>Repository<input type="text" id="cRepo" placeholder="my-arcade" required autocomplete="off"></label>
+      </div>
+      <label>Branch<input type="text" id="cBranch" value="main" required></label>
+      <label>Access token <small>A fine-grained token with “Contents: Read and write” on this repo only</small><input type="password" id="cToken" required autocomplete="off"></label>
+      <label class="chk"><input type="checkbox" id="cRemember"> Remember on this device</label>
+      <div class="row"><button class="primary" type="submit">Connect</button><button class="plain" type="button" id="cForget">Forget token</button></div>
+      <div class="status" id="cStatus" role="status"></div>
+    </form>
+
+    <form class="panel" id="form" hidden>
+      <h2 id="fTitle">Add a game</h2>
+      <label>Title<input type="text" id="fName" required maxlength="60"></label>
+      <label>Short description<textarea id="fDesc" maxlength="300"></textarea></label>
+      <label>Category <small>e.g. Puzzle, Action, Arcade</small><input type="text" id="fCat" list="catList" maxlength="30"><datalist id="catList"></datalist></label>
+      <div class="tabs"><button type="button" class="chip" id="tFile" aria-pressed="true">Upload .html</button><button type="button" class="chip" id="tCode" aria-pressed="false">Paste code</button></div>
+      <label id="lFile">Game file <small id="fileNote">One self-contained .html file</small><input type="file" id="fFile" accept=".html,.htm,text/html"></label>
+      <label id="lCode" hidden>HTML code<textarea class="code" id="fCode" spellcheck="false" placeholder="<!DOCTYPE html>…"></textarea></label>
+      <label>Cover image <small>optional — otherwise a coloured tile</small><input type="file" id="fImg" accept="image/png,image/jpeg,image/gif,image/webp"></label>
+      <div><div style="font-weight:500;font-size:15px;margin-bottom:6px">Tile colour</div><div class="swatches" id="swatches"></div></div>
+      <div class="row"><button class="primary" id="fSave" type="submit">Add game</button><button class="plain" id="fCancel" type="button" hidden>Cancel edit</button></div>
+      <div class="status" id="fStatus" role="status"></div>
+    </form>
+  </div>
+
+  <section class="panel">
+    <h2 id="lTitle">Games</h2>
+    <div class="list" id="list"><div class="note">Connect to GitHub to manage your games.</div></div>
+  </section>
+</main>
+
+<footer><div class="wrap"><span class="px" style="color:#fff">My arcade</span><span>Your token stays in this browser and is only sent to api.github.com.</span></div></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const COLORS=['#2442d6','#ff4d3d','#13a36b','#f08a1c','#8a3ffc','#14161f','#e0336f','#0f8fb8'];
+const store={get(k){try{return localStorage.getItem(k)}catch(_){return null}},set(k,v){try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(_){}}};
+let cfg=null,games=[],editing=null,color=COLORS[0],mode='file',busy=false;
+
+// Prefill owner/repo from a github.io address
+{
+  const m=location.hostname.match(/^([\w-]+)\.github\.io$/i);
+  const saved=JSON.parse(store.get('arcade.cfg')||'{}');
+  $('cOwner').value=saved.owner||(m?m[1]:'');
+  $('cRepo').value=saved.repo||(m?(location.pathname.split('/').filter(Boolean)[0]||m[1]+'.github.io'):'');
+  if(m&&$('cRepo').value.endsWith('.html'))$('cRepo').value=m[1]+'.github.io';
+  $('cBranch').value=saved.branch||'main';
+  const t=store.get('arcade.token');if(t){$('cToken').value=t;$('cRemember').checked=true}
+}
+
+// Base64 helpers
+const b64utf8=s=>{const b=new TextEncoder().encode(s);let o='';for(let i=0;i<b.length;i+=0x8000)o+=String.fromCharCode(...b.subarray(i,i+0x8000));return btoa(o)};
+const utf8b64=s=>new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\s/g,'')),c=>c.charCodeAt(0)));
+const fileB64=f=>new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(String(r.result).split(',')[1]);r.onerror=rej;r.readAsDataURL(f)});
+
+// GitHub API
+async function gh(path,opts={}){
+  const url=`https://api.github.com/repos/${encodeURIComponent(cfg.owner)}/${encodeURIComponent(cfg.repo)}/contents/${path.split('/').map(encodeURIComponent).join('/')}`+(opts.method?'':`?ref=${encodeURIComponent(cfg.branch)}`);
+  const r=await fetch(url,{...opts,headers:{Authorization:'Bearer '+cfg.token,Accept:'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28',...(opts.body?{'Content-Type':'application/json'}:{})}});
+  if(r.status===404&&!opts.method)return null;
+  if(!r.ok){let m='';try{m=(await r.json()).message}catch(_){}throw new Error(`GitHub ${r.status}${m?': '+m:''}`)}
+  return r.status===204?null:r.json();
+}
+const getSha=async p=>(await gh(p))?.sha;
+async function put(path,b64,message){
+  const sha=await getSha(path);
+  return gh(path,{method:'PUT',body:JSON.stringify({message,content:b64,branch:cfg.branch,...(sha?{sha}:{})})});
+}
+async function del(path,message){
+  const sha=await getSha(path);if(!sha)return;
+  return gh(path,{method:'DELETE',body:JSON.stringify({message,sha,branch:cfg.branch})});
+}
+async function readGames(){
+  const f=await gh('games.json');
+  if(!f)return [];
+  try{const d=JSON.parse(utf8b64(f.content));return Array.isArray(d)?d:[]}catch(_){throw new Error('games.json is not valid JSON')}
+}
+const writeGames=(list,msg)=>put('games.json',b64utf8(JSON.stringify(list,null,2)+'\n'),msg);
+
+// Connect
+const cstatus=(t,k)=>{$('cStatus').textContent=t;$('cStatus').className='status'+(k?' '+k:'')};
+$('conn').addEventListener('submit',async e=>{
+  e.preventDefault();
+  cfg={owner:$('cOwner').value.trim(),repo:$('cRepo').value.trim(),branch:$('cBranch').value.trim()||'main',token:$('cToken').value.trim()};
+  store.set('arcade.cfg',JSON.stringify({owner:cfg.owner,repo:cfg.repo,branch:cfg.branch}));
+  store.set('arcade.token',$('cRemember').checked?cfg.token:null);
+  cstatus('Connecting…');
+  try{games=await readGames();cstatus(`Connected to ${cfg.owner}/${cfg.repo}.`,'ok');$('form').hidden=false;render()}
+  catch(err){cfg=null;cstatus(err.message+' — check the owner, repo, branch and token.','err')}
+});
+$('cForget').onclick=()=>{store.set('arcade.token',null);$('cToken').value='';$('cRemember').checked=false;cstatus('Token removed from this device.')};
+
+// List
+function thumb(g){
+  const ok=/^covers\/[\w.-]+$/.test(g.cover||'');
+  return `<div class="th" style="${ok?`background-image:url('${esc(g.cover)}')`:`background:${COLORS.includes(g.color)?g.color:COLORS[0]}`}">${ok?'':esc((g.title||'?').charAt(0).toUpperCase())}</div>`;
+}
+function render(){
+  const cats=[...new Set(games.map(g=>g.category).filter(Boolean))].sort();
+  $('catList').innerHTML=cats.map(c=>`<option value="${esc(c)}">`).join('');
+  $('lTitle').textContent=`Games (${games.length})`;
+  const sorted=[...games].sort((a,b)=>(b.added||0)-(a.added||0));
+  $('list').innerHTML=sorted.length?sorted.map(g=>`<div class="item" data-id="${esc(g.id)}">${thumb(g)}<div class="n"><b>${esc(g.title)}</b><span>${esc(g.category||'No category')} · ${esc(g.file)}</span></div><a class="btn plain" href="${esc(g.file)}" target="_blank" rel="noopener" style="min-height:40px;padding:0 12px">Open</a><button class="plain" data-act="edit">Edit</button><button class="danger" data-act="del">Delete</button></div>`).join(''):'<div class="note">No games yet. Add your first one.</div>';
+}
+$('list').addEventListener('click',async e=>{
+  const b=e.target.closest('button');if(!b||busy)return;
+  const row=b.closest('.item');const g=games.find(x=>x.id===row?.dataset.id);if(!g&&b.dataset.act!=='no')return;
+  if(b.dataset.act==='edit')startEdit(g);
+  if(b.dataset.act==='del'){row.classList.add('confirm');row.innerHTML=`<div class="n"><b>Delete “${esc(g.title)}”?</b><span>Removes the game file from the repo too.</span></div><button class="danger" data-act="yes">Delete</button><button class="plain" data-act="no">Keep</button>`}
+  if(b.dataset.act==='no')render();
+  if(b.dataset.act==='yes'){
+    busy=true;b.disabled=true;b.textContent='Deleting…';
+    try{
+      const list=(await readGames()).filter(x=>x.id!==g.id);
+      await writeGames(list,`Remove game: ${g.title}`);
+      await del(g.file,`Delete ${g.file}`);
+      if(g.cover)await del(g.cover,`Delete ${g.cover}`).catch(()=>{});
+      games=list;if(editing?.id===g.id)resetForm();render();status(`Deleted “${g.title}”.`,'ok');
+    }catch(err){status('Could not delete: '+err.message,'err');render()}
+    busy=false;
+  }
+});
+
+// Form
+$('swatches').innerHTML=COLORS.map(c=>`<button type="button" class="sw" style="background:${c}" data-col="${c}" aria-label="Colour ${c}" aria-pressed="${c===color}"></button>`).join('');
+const paintSw=()=>{for(const s of $('swatches').children)s.setAttribute('aria-pressed',s.dataset.col===color)};
+$('swatches').addEventListener('click',e=>{const b=e.target.closest('[data-col]');if(b){color=b.dataset.col;paintSw()}});
+function setMode(m){mode=m;$('tFile').setAttribute('aria-pressed',m==='file');$('tCode').setAttribute('aria-pressed',m==='code');$('lFile').hidden=m!=='file';$('lCode').hidden=m!=='code'}
+$('tFile').onclick=()=>setMode('file');$('tCode').onclick=()=>setMode('code');
+function status(t,k){$('fStatus').textContent=t;$('fStatus').className='status'+(k?' '+k:'')}
+function resetForm(){
+  editing=null;$('form').reset();setMode('file');color=COLORS[0];paintSw();
+  $('fTitle').textContent='Add a game';$('fSave').textContent='Add game';$('fCancel').hidden=true;$('fileNote').textContent='One self-contained .html file';
+}
+$('fCancel').onclick=()=>{resetForm();status('')};
+function startEdit(g){
+  editing=g;$('fName').value=g.title||'';$('fDesc').value=g.description||'';$('fCat').value=g.category||'';
+  color=COLORS.includes(g.color)?g.color:COLORS[0];paintSw();setMode('file');
+  $('fTitle').textContent='Edit “'+g.title+'”';$('fSave').textContent='Save changes';$('fCancel').hidden=false;
+  $('fileNote').textContent='Leave empty to keep the current file ('+g.file+')';status('');
+  $('form').scrollIntoView({behavior:'smooth',block:'start'});$('fName').focus({preventScroll:true});
+}
+const slugify=s=>s.toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,40)||'game';
+
+$('form').addEventListener('submit',async e=>{
+  e.preventDefault();if(!cfg||busy)return;
+  const title=$('fName').value.trim();if(!title){status('Give the game a title.','err');return}
+  let gameB64=null;
+  if(mode==='file'&&$('fFile').files[0])gameB64=await fileB64($('fFile').files[0]);
+  if(mode==='code'&&$('fCode').value.trim())gameB64=b64utf8($('fCode').value);
+  if(!editing&&!gameB64){status(mode==='file'?'Choose an .html file.':'Paste the game’s HTML code.','err');return}
+  const img=$('fImg').files[0];
+  busy=true;$('fSave').disabled=true;
+  try{
+    let list=await readGames();
+    let g;
+    if(editing){g={...(list.find(x=>x.id===editing.id)||editing)}}
+    else{
+      let slug=slugify(title),n=2;const taken=new Set(list.map(x=>x.id));
+      while(taken.has(slug))slug=slugify(title)+'-'+n++;
+      g={id:slug,file:`games/${slug}.html`,added:Date.now()};
+    }
+    Object.assign(g,{title,description:$('fDesc').value.trim(),category:$('fCat').value.trim(),color});
+    if(gameB64){status('Uploading game file…');await put(g.file,gameB64,`${editing?'Update':'Add'} game: ${title}`)}
+    if(img){
+      const ext=({'image/png':'png','image/jpeg':'jpg','image/gif':'gif','image/webp':'webp'})[img.type]||'png';
+      const path=`covers/${g.id}.${ext}`;
+      status('Uploading cover…');await put(path,await fileB64(img),`Cover for ${title}`);
+      if(g.cover&&g.cover!==path)await del(g.cover,`Delete old cover ${g.cover}`).catch(()=>{});
+      g.cover=path;
+    }
+    status('Updating game list…');
+    list=await readGames();
+    const i=list.findIndex(x=>x.id===g.id);if(i>=0)list[i]=g;else list.push(g);
+    await writeGames(list,`${editing?'Update':'Add'} game: ${title}`);
+    games=list;const was=!!editing;resetForm();render();
+    status(was?`Saved “${title}”.`:`Added “${title}”. It’ll be live in about a minute.`,'ok');
+  }catch(err){status('Something went wrong: '+err.message,'err')}
+  busy=false;$('fSave').disabled=false;
+});
+
+if($('cToken').value&&$('cOwner').value&&$('cRepo').value)$('conn').requestSubmit();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,28 @@
+:root{color-scheme:light dark;--bg:light-dark(#f3f0e8,#0b0e18);--ink:light-dark(#14161f,#eef0f7);--soft:light-dark(#5b5e6b,#a6abbd);--card:light-dark(#fff,#161a2a);--line:light-dark(#dcd7ca,#272c42);--blue:#2442d6;--blue2:#1a2f9e;--sun:#ffd23f;--red:#ff4d3d}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Rubik,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.px{font-family:Silkscreen,monospace;font-weight:700;line-height:1.05;margin:0}
+a{color:inherit}
+button,input,textarea,select{font:inherit;font-size:16px}
+button,.btn{cursor:pointer;min-height:44px;border-radius:10px;border:0;padding:0 18px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+header.top{background:var(--blue);color:#fff}
+header.top .wrap{display:flex;align-items:center;gap:12px;min-height:64px;flex-wrap:wrap}
+.logo{font-size:20px;display:flex;align-items:center;gap:10px;margin-right:auto;text-decoration:none}
+.logo i{width:14px;height:14px;background:var(--sun);display:inline-block;box-shadow:14px 0 var(--red);margin-right:14px}
+.sunbtn{background:var(--sun);color:#14161f}
+.primary{background:var(--blue);color:#fff}
+.danger{background:transparent;color:var(--red);border:2px solid var(--red)}
+.plain{background:var(--line);color:var(--ink)}
+.chip{background:var(--card);color:var(--ink);border:2px solid var(--line);font-weight:500;padding:0 14px}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.cover{aspect-ratio:16/10;display:grid;place-items:center;font-family:Silkscreen,monospace;font-size:54px;color:#fff;background-size:cover;background-position:center;position:relative}
+.cover .tag{position:absolute;left:10px;top:10px;font:600 12px Rubik,sans-serif;background:rgba(0,0,0,.55);color:#fff;padding:3px 8px;border-radius:6px}
+.empty{grid-column:1/-1;text-align:center;padding:56px 16px;border:2px dashed var(--line);border-radius:14px;color:var(--soft)}
+.empty h3{font-size:22px;color:var(--ink);margin-bottom:10px}
+footer{background:var(--blue2);color:#c4ccff;font-size:14px}
+footer .wrap{padding-block:22px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}

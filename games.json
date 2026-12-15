@@ -1,0 +1,11 @@
+[
+  {
+    "id": "snake",
+    "file": "games/snake.html",
+    "added": 1765788000000,
+    "title": "Snake",
+    "description": "Eat the red squares, grow longer, don't bite yourself. Arrow keys or swipe.",
+    "category": "Arcade",
+    "color": "#13a36b"
+  }
+]

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>My arcade</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+.hero{background:var(--blue);color:#fff;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:24px;align-items:center;padding-block:28px 0}
+.hero h1{font-size:clamp(34px,6vw,52px)}
+.hero p{max-width:44ch;color:#dbe1ff;font-size:17px;margin:16px 0 28px}
+.hero svg{width:100%;height:auto;display:block}
+.stats{display:flex;gap:28px;padding-bottom:28px}
+.stats b{display:block;font-family:Silkscreen,monospace;font-size:34px;color:var(--sun)}
+.stats span{font-size:14px;color:#c4ccff}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr}.hero svg{max-width:440px;margin:0 auto}}
+.bar{display:flex;gap:12px;flex-wrap:wrap;align-items:center;padding:28px 0 8px}
+.bar input{flex:1 1 220px;min-height:46px;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:0 14px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:20px;padding:16px 0 56px}
+.game{background:var(--card);border:2px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;text-decoration:none;color:var(--ink);transition:transform .15s}
+.game:hover{transform:translateY(-3px)}
+.gbody{padding:14px 16px 18px}
+.gbody h3{font-size:17px;margin-bottom:6px}
+.gbody p{margin:0;color:var(--soft);font-size:14px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="logo px" href="./"><i></i>My arcade</a>
+</div></header>
+
+<section class="hero"><div class="wrap">
+  <div>
+    <h1>Insert coin.<br>Pick a game.</h1>
+    <p>A shelf of homemade HTML games. Click a cabinet to start playing.</p>
+    <div class="stats"><div><b id="stGames">–</b><span>games</span></div><div><b id="stCats">–</b><span>categories</span></div></div>
+  </div>
+  <svg viewBox="0 0 400 300" role="img" aria-label="Pixel arcade cabinets">
+    <rect x="0" y="262" width="400" height="38" fill="#1a2f9e"/>
+    <rect x="40" y="60" width="120" height="210" fill="#ff4d3d"/><rect x="40" y="48" width="120" height="26" fill="#ffd23f"/>
+    <rect x="56" y="88" width="88" height="70" fill="#0b0e18"/>
+    <rect x="66" y="128" width="20" height="10" fill="#ffd23f"/>
+    <rect x="110" y="104" width="20" height="10" fill="#6ef0a5"/><rect x="115" y="94" width="10" height="10" fill="#6ef0a5"/>
+    <rect x="56" y="148" width="88" height="4" fill="#2442d6"/>
+    <rect x="48" y="172" width="104" height="26" fill="#c22d20"/>
+    <rect x="66" y="166" width="6" height="14" fill="#14161f"/><circle cx="69" cy="164" r="7" fill="#14161f"/>
+    <circle cx="110" cy="185" r="6" fill="#ffd23f"/><circle cx="130" cy="185" r="6" fill="#fff"/>
+    <rect x="84" y="220" width="32" height="10" fill="#14161f"/>
+    <rect x="220" y="30" width="140" height="240" fill="#ffd23f"/><rect x="220" y="18" width="140" height="28" fill="#fff"/>
+    <rect x="238" y="62" width="104" height="84" fill="#0b0e18"/>
+    <rect x="248" y="126" width="84" height="6" fill="#2442d6"/>
+    <rect x="262" y="104" width="24" height="12" fill="#ff4d3d"/><rect x="268" y="92" width="12" height="12" fill="#ff4d3d"/>
+    <rect x="306" y="76" width="8" height="8" fill="#fff"/><rect x="318" y="84" width="8" height="8" fill="#fff"/><rect x="250" y="74" width="6" height="6" fill="#6ef0a5"/>
+    <rect x="228" y="164" width="124" height="28" fill="#e0b52a"/>
+    <rect x="250" y="158" width="6" height="14" fill="#14161f"/><circle cx="253" cy="156" r="7" fill="#14161f"/>
+    <circle cx="300" cy="178" r="6" fill="#ff4d3d"/><circle cx="322" cy="178" r="6" fill="#2442d6"/>
+    <rect x="272" y="226" width="36" height="10" fill="#14161f"/>
+    <text x="100" y="66" text-anchor="middle" font-family="Silkscreen,monospace" font-size="14" fill="#14161f">PLAY</text>
+    <text x="290" y="37" text-anchor="middle" font-family="Silkscreen,monospace" font-size="14" fill="#14161f">ARCADE</text>
+  </svg>
+</div></section>
+
+<main class="wrap">
+  <div class="bar">
+    <input id="q" type="search" placeholder="Search games" aria-label="Search games">
+    <div class="chips" id="chips"></div>
+  </div>
+  <div class="grid" id="grid"><div class="empty"><h3>Loading games…</h3></div></div>
+</main>
+
+<footer><div class="wrap"><span class="px" style="color:#fff">My arcade</span><a href="admin.html">Admin</a></div></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const COLORS=['#2442d6','#ff4d3d','#13a36b','#f08a1c','#8a3ffc','#14161f','#e0336f','#0f8fb8'];
+const safePath=p=>/^(games|covers)\/[\w.-]+$/.test(p||'')?p:'';
+let games=[],cat='All';
+
+function render(){
+  const cats=[...new Set(games.map(g=>g.category).filter(Boolean))].sort();
+  $('stGames').textContent=games.length;$('stCats').textContent=cats.length;
+  if(!cats.includes(cat))cat='All';
+  $('chips').innerHTML=['All',...cats].map(c=>`<button class="chip" data-c="${esc(c)}" aria-pressed="${c===cat}">${esc(c)}</button>`).join('');
+  const q=$('q').value.trim().toLowerCase();
+  const shown=games.filter(g=>(cat==='All'||g.category===cat)&&(!q||(g.title+' '+(g.description||'')).toLowerCase().includes(q)));
+  if(!games.length){$('grid').innerHTML='<div class="empty"><h3>No games yet</h3><div>Add your first one from the admin page.</div></div>';return}
+  if(!shown.length){$('grid').innerHTML='<div class="empty"><h3>No matches</h3><div>Try another search or category.</div></div>';return}
+  $('grid').innerHTML=shown.map(g=>{
+    const cover=safePath(g.cover);
+    const bg=cover?`background-image:url('${esc(cover)}')`:`background:${COLORS.includes(g.color)?g.color:COLORS[0]}`;
+    return `<a class="game" href="${esc(safePath(g.file))}"><div class="cover" style="${bg}">${cover?'':esc((g.title||'?').trim().charAt(0).toUpperCase())}${g.category?`<span class="tag">${esc(g.category)}</span>`:''}</div><div class="gbody"><h3>${esc(g.title)}</h3><p>${esc(g.description||'')}</p></div></a>`;
+  }).join('');
+}
+$('chips').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(b){cat=b.dataset.c;render()}});
+$('q').addEventListener('input',render);
+
+fetch('games.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{
+  games=(Array.isArray(d)?d:[]).filter(g=>g&&g.title&&safePath(g.file)).sort((a,b)=>(b.added||0)-(a.added||0));
+  render();
+}).catch(()=>{$('grid').innerHTML='<div class="empty"><h3>Couldn’t load games</h3><div>games.json is missing or broken.</div></div>'});
+}
+</script>
+</body>
+</html>

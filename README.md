@@ -1,40 +1,50 @@
 # My arcade
 
-A small GitHub Pages site for hosting HTML games, with an admin page for adding more.
+A GitHub Pages website for your HTML games. Every game has a short gameplay clip as its thumbnail, and there's an admin page for adding more games.
 
-## Files
+## What's in here
 
-- `index.html` – the arcade (reads `games.json`, each card links to its game file)
-- `admin.html` – add, edit and delete games (commits to this repo via the GitHub API)
-- `games.json` – the list of games
-- `games/` – one `.html` file per game
-- `covers/` – optional cover images
-- `style.css` – shared styles
+| File / folder | What it is |
+|---|---|
+| `index.html` | The front page: newest game up top, all games below |
+| `play.html` | The page where a game is played (`play.html?g=snake`) |
+| `admin.html` | Add, edit and delete games |
+| `games.json` | The list of games (the admin page updates it for you) |
+| `games/` | One `.html` file per game |
+| `clips/` | Gameplay clips used as thumbnails |
+| `covers/` | Optional pictures used as thumbnails |
+| `style.css`, `common.js` | Shared look and code |
 
-## Setup (once)
+## 1. Put it on GitHub (once)
 
-1. Create a new GitHub repository (for example `my-arcade`) and upload all these files to it, keeping the folders.
-2. In the repo, go to **Settings → Pages**, set **Source** to "Deploy from a branch", choose `main` and `/ (root)`, and save.
-3. After a minute your site is live at `https://YOUR-USERNAME.github.io/my-arcade/`.
+1. Create a new repository on GitHub, for example `my-arcade`.
+2. Click **Add file → Upload files**, drag in everything from this folder (keep the folders), and click **Commit changes**.
+3. Go to **Settings → Pages**. Under **Source** choose **Deploy from a branch**, pick `main` and `/ (root)`, and click **Save**.
+4. After a minute or two your site is live at `https://YOUR-USERNAME.github.io/my-arcade/`.
 
-## Make an admin token (once)
+## 2. Make an admin token (once)
 
-1. Go to GitHub → **Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token**.
-2. Under **Repository access**, pick **Only select repositories** and choose your arcade repo.
-3. Under **Permissions → Repository permissions**, set **Contents** to **Read and write**.
-4. Generate and copy the token.
+1. Open https://github.com/settings/personal-access-tokens/new
+2. Name it "Arcade admin" and choose how long it should last.
+3. **Repository access** → **Only select repositories** → pick your arcade repo.
+4. **Permissions → Repository permissions → Contents** → **Read and write**.
+5. Click **Generate token** and copy it.
 
-## Adding games
+## 3. Add a game
 
-1. Open `https://YOUR-USERNAME.github.io/my-arcade/admin.html` (there's also an "Admin" link in the footer).
-2. Owner and repo fill in automatically on github.io. Paste your token and click **Connect**. Tick "Remember on this device" if it's your own computer.
-3. Fill in a title, description and category, upload your `.html` game (or paste its code), optionally add a cover image, and click **Add game**.
-4. The game appears on the site after GitHub Pages rebuilds, usually within a minute.
+Open `https://YOUR-USERNAME.github.io/my-arcade/admin.html` (there's also an "Admin" link at the bottom of the front page) and follow the four steps:
 
-Each game gets its own link, e.g. `https://YOUR-USERNAME.github.io/my-arcade/games/snake.html`, which you can share directly.
+1. **Connect**: your username and repo are filled in for you. Paste the token and click Connect.
+2. **Pick the game file**: drag in your `.html` file, or paste the code.
+3. **Describe it**: a name, a short description, the controls and a category.
+4. **Make a clip**: click **Record 6 seconds**, then click into the game and play. That recording becomes the thumbnail. You can also upload your own video or GIF, use a picture, or skip it.
 
-## Notes
+Press **Publish game**. It shows up on the site about a minute later.
 
-- The admin page is public, but it can't change anything without your token. The token is only sent to `api.github.com` and, if you choose "Remember", stored in that browser only.
-- Games work best as a single self-contained `.html` file. If a game needs extra files (images, sounds, scripts), upload those into the `games/` folder on GitHub yourself and use relative paths.
-- You can also edit `games.json` by hand on GitHub if you prefer.
+## Good to know
+
+- **Recording clips** works for games that draw on a `<canvas>` (most HTML games do), in Chrome or Edge. For other games, upload a short video or GIF instead.
+- **Games with no clip** show a coloured tile. On a computer, a live mini-version of the game plays when you hover over it.
+- **Each game has its own link** you can share: `…/play.html?g=GAME-ID`, or the raw file at `…/games/GAME-ID.html`.
+- **The admin page is safe to leave public.** Nobody can change anything without your token. The token is only sent to GitHub, and it's stored only in your own browser if you tick "Remember me".
+- **Games with extra files** (images, sounds): upload those into the `games/` folder on GitHub yourself, and use relative paths in the game.

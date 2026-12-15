@@ -2,9 +2,11 @@
   {
     "id": "snake",
     "file": "games/snake.html",
-    "added": 1765788000000,
+    "clip": "clips/snake.mp4",
+    "added": 1797324000000,
     "title": "Snake",
-    "description": "Eat the red squares, grow longer, don't bite yourself. Arrow keys or swipe.",
+    "description": "Eat the red squares, grow longer, and don't bite your own tail.",
+    "controls": "Arrow keys or swipe to turn. Space to restart.",
     "category": "Arcade",
     "color": "#13a36b"
   }

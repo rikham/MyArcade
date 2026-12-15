@@ -9,236 +9,466 @@
 <link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 <style>
+body{display:flex;flex-direction:column;min-height:100vh}
 .band{background:var(--sun);color:#14161f}
-.band .wrap{padding-block:28px}
-.band h1{font-size:clamp(30px,5vw,44px)}
-.band p{margin:10px 0 0;max-width:60ch}
-.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;padding-block:28px 56px;align-items:start}
-@media(max-width:860px){.cols{grid-template-columns:1fr}}
-.panel{display:grid;gap:14px;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:18px}
-.panel h2{font-size:20px}
-label{display:grid;gap:6px;font-weight:500;font-size:15px}
+.band .wrap{padding-block:30px 26px}
+.band h1{font-size:clamp(30px,5vw,46px)}
+.band p{margin:10px 0 18px;max-width:62ch;font-size:17px}
+.steps{display:flex;gap:8px;flex-wrap:wrap;list-style:none;margin:0;padding:0}
+.steps li{display:flex;align-items:center;gap:8px;background:rgba(20,22,31,.08);border-radius:999px;padding:6px 14px 6px 6px;font-weight:600;font-size:15px}
+.steps li b{width:28px;height:28px;border-radius:50%;background:#14161f;color:var(--sun);display:grid;place-items:center;font-family:Silkscreen,monospace;font-size:14px}
+.steps li.done b{background:var(--green);color:#fff}
+.page{display:grid;gap:24px;padding-block:28px 64px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:22px}
+.card h2{font-size:22px;display:flex;align-items:center;gap:12px;margin-bottom:6px}
+.num{width:34px;height:34px;flex:none;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-size:16px}
+.lead{color:var(--soft);margin:0 0 18px}
+label{display:grid;gap:6px;font-weight:600;font-size:15px}
 label small,.note{color:var(--soft);font-weight:400;font-size:14px}
-input[type=text],input[type=password],textarea{border:2px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;padding:10px 12px;min-height:46px;width:100%}
-textarea{min-height:90px;resize:vertical}
-textarea.code{font:13px/1.4 ui-monospace,monospace;min-height:140px}
-.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
-.chk{display:flex;align-items:center;gap:8px;font-weight:400}
-.chk input{width:20px;height:20px}
-.tabs,.row,.swatches{display:flex;gap:8px;flex-wrap:wrap}
-.sw{width:44px;height:44px;border-radius:10px;padding:0;border:3px solid transparent}
-.sw[aria-pressed=true]{border-color:var(--ink)}
-.status{font-size:14px;color:var(--soft);min-height:1.2em}
-.status.err{color:var(--red)}
-.status.ok{color:#13a36b}
-.item{display:flex;align-items:center;gap:12px;border:2px solid var(--line);border-radius:12px;padding:8px;flex-wrap:wrap}
-.item .th{width:56px;height:40px;border-radius:8px;flex:none;display:grid;place-items:center;color:#fff;font-family:Silkscreen,monospace;background-size:cover;background-position:center}
-.item .n{flex:1 1 140px}
-.item b{display:block;font-size:15px}
-.item span{font-size:13px;color:var(--soft)}
-.item button{min-height:40px;padding:0 12px}
-.item.confirm{border-color:var(--red)}
-.list{display:grid;gap:10px}
+input[type=text],input[type=password],textarea{border:2px solid var(--line);background:var(--bg);color:var(--ink);border-radius:12px;padding:10px 14px;min-height:48px;width:100%}
+textarea{min-height:84px;resize:vertical}
+textarea.code{font:13px/1.4 ui-monospace,monospace;min-height:160px}
+.fields{display:grid;gap:16px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+@media(max-width:620px){.two{grid-template-columns:1fr}}
+.chk{display:flex;align-items:center;gap:10px;font-weight:400}
+.chk input{width:22px;height:22px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.status{font-size:15px;color:var(--soft);min-height:1.3em}
+.status.err{color:var(--red);font-weight:600}
+.status.ok{color:var(--green);font-weight:600}
+details{background:var(--bg);border-radius:12px;padding:12px 16px}
+details summary{cursor:pointer;font-weight:600;color:var(--blue)}
+:root[data-theme=dark] details summary{color:#8fa2ff}
+details ol{margin:10px 0 4px;padding-left:22px;display:grid;gap:6px}
+.connected{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:light-dark(#e3f6ec,#11291f);border:2px solid var(--green);border-radius:16px;padding:12px 16px}
+.connected .dot{width:30px;height:30px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;font-weight:700}
+.connected div{margin-right:auto}
+.main{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:24px;align-items:start}
+@media(max-width:960px){.main{grid-template-columns:1fr}}
+.form{display:grid;gap:24px}
 </style>
 </head>
 <body>
 <header class="top"><div class="wrap">
-  <a class="logo px" href="./"><i></i>My arcade</a>
-  <a class="btn sunbtn" href="./">View site</a>
+  <a class="logo px" href="./"><svg viewBox="0 0 10 10" shape-rendering="crispEdges" aria-hidden="true"><rect x="1" y="1" width="8" height="6" fill="#ffd23f"/><rect x="2" y="2" width="6" height="4" fill="#0b0e18"/><rect x="3" y="3" width="1" height="1" fill="#6ef0a5"/><rect x="6" y="4" width="1" height="1" fill="#ff4d3d"/><rect x="2" y="7" width="6" height="2" fill="#ff4d3d"/></svg>My arcade</a>
+  <a class="btn sun" href="./">View site</a>
 </div></header>
+
 <section class="band"><div class="wrap">
   <h1>Admin</h1>
-  <p>Add, edit and remove games. Changes are committed straight to your GitHub repo and show up on the site after GitHub Pages rebuilds (usually under a minute).</p>
+  <p>Add a new game in four easy steps. When you press Publish, the game is saved to your GitHub repo and shows up on the site about a minute later.</p>
+  <ol class="steps" id="steps">
+    <li><b>1</b>Connect GitHub</li><li><b>2</b>Pick the game file</li><li><b>3</b>Describe it</li><li><b>4</b>Make a clip</li>
+  </ol>
 </div></section>
 
-<main class="wrap cols">
-  <div style="display:grid;gap:24px">
-    <form class="panel" id="conn">
-      <h2>Connect to GitHub</h2>
-      <div class="two">
-        <label>Owner<input type="text" id="cOwner" placeholder="your-username" required autocomplete="off"></label>
-        <label>Repository<input type="text" id="cRepo" placeholder="my-arcade" required autocomplete="off"></label>
-      </div>
-      <label>Branch<input type="text" id="cBranch" value="main" required></label>
-      <label>Access token <small>A fine-grained token with “Contents: Read and write” on this repo only</small><input type="password" id="cToken" required autocomplete="off"></label>
-      <label class="chk"><input type="checkbox" id="cRemember"> Remember on this device</label>
-      <div class="row"><button class="primary" type="submit">Connect</button><button class="plain" type="button" id="cForget">Forget token</button></div>
-      <div class="status" id="cStatus" role="status"></div>
-    </form>
+<main class="wrap page">
 
-    <form class="panel" id="form" hidden>
-      <h2 id="fTitle">Add a game</h2>
-      <label>Title<input type="text" id="fName" required maxlength="60"></label>
-      <label>Short description<textarea id="fDesc" maxlength="300"></textarea></label>
-      <label>Category <small>e.g. Puzzle, Action, Arcade</small><input type="text" id="fCat" list="catList" maxlength="30"><datalist id="catList"></datalist></label>
-      <div class="tabs"><button type="button" class="chip" id="tFile" aria-pressed="true">Upload .html</button><button type="button" class="chip" id="tCode" aria-pressed="false">Paste code</button></div>
-      <label id="lFile">Game file <small id="fileNote">One self-contained .html file</small><input type="file" id="fFile" accept=".html,.htm,text/html"></label>
-      <label id="lCode" hidden>HTML code<textarea class="code" id="fCode" spellcheck="false" placeholder="<!DOCTYPE html>…"></textarea></label>
-      <label>Cover image <small>optional — otherwise a coloured tile</small><input type="file" id="fImg" accept="image/png,image/jpeg,image/gif,image/webp"></label>
-      <div><div style="font-weight:500;font-size:15px;margin-bottom:6px">Tile colour</div><div class="swatches" id="swatches"></div></div>
-      <div class="row"><button class="primary" id="fSave" type="submit">Add game</button><button class="plain" id="fCancel" type="button" hidden>Cancel edit</button></div>
-      <div class="status" id="fStatus" role="status"></div>
-    </form>
+<style>
+.connwrap .two{margin-bottom:0}
+</style>
+<section class="card connwrap" id="connCard">
+  <h2><span class="num">1</span>Connect your GitHub repo</h2>
+  <p class="lead">This lets the admin page save games for you. You only need to do it once per device.</p>
+  <form class="fields" id="conn">
+    <div class="two">
+      <label>GitHub username<input type="text" id="cOwner" placeholder="your-username" required autocomplete="off" spellcheck="false"></label>
+      <label>Repository name<input type="text" id="cRepo" placeholder="my-arcade" required autocomplete="off" spellcheck="false"></label>
+    </div>
+    <label>Access token <small>A password-like key from GitHub that allows saving to this one repo</small><input type="password" id="cToken" required autocomplete="off" placeholder="github_pat_…"></label>
+    <details><summary>How do I get a token?</summary>
+      <ol>
+        <li>Open <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">GitHub’s “new token” page</a>.</li>
+        <li>Name it “Arcade admin” and choose how long it should last.</li>
+        <li>Under <b>Repository access</b>, choose <b>Only select repositories</b> and pick your arcade repo.</li>
+        <li>Under <b>Permissions → Repository permissions</b>, set <b>Contents</b> to <b>Read and write</b>.</li>
+        <li>Click <b>Generate token</b>, copy it and paste it above.</li>
+      </ol>
+    </details>
+    <details><summary>More options</summary>
+      <div class="fields" style="margin-top:12px"><label>Branch <small>Usually “main”</small><input type="text" id="cBranch" value="main" required></label></div>
+    </details>
+    <label class="chk"><input type="checkbox" id="cRemember" checked> Remember me on this device</label>
+    <div class="row"><button class="primary" type="submit">Connect</button><span class="status" id="cStatus" role="status"></span></div>
+  </form>
+</section>
+<div class="connected" id="connOk" hidden>
+  <span class="dot">✓</span><div><b>Connected</b> to <span id="connName"></span></div>
+  <button class="plain" id="disconnect">Disconnect</button>
+</div>
+
+<div class="main" id="mainArea" hidden>
+<form class="form" id="form" novalidate>
+
+<style>
+.drop{display:grid;place-items:center;text-align:center;gap:6px;border:3px dashed var(--line);border-radius:16px;padding:30px 16px;cursor:pointer;background:var(--bg);transition:border-color .15s,background .15s}
+.drop:hover,.drop.over{border-color:var(--blue);background:light-dark(#eef1ff,#161c3a)}
+.drop .big{font-size:40px;line-height:1}
+.drop b{font-size:18px}
+.drop.has{border-style:solid;border-color:var(--green);background:light-dark(#e3f6ec,#11291f)}
+.drop input{position:absolute;width:1px;height:1px;opacity:0}
+.linkbtn{background:none;border:0;padding:0;min-height:0;color:var(--blue);font-weight:600;text-decoration:underline;cursor:pointer}
+:root[data-theme=dark] .linkbtn{color:#8fa2ff}
+</style>
+<section class="card">
+  <h2 id="h2File"><span class="num">2</span>Pick the game file</h2>
+  <p class="lead" id="leadFile">Choose the .html file of your game. It works best when everything is in that one file.</p>
+  <label class="drop" id="drop">
+    <span class="big" id="dropIcon">📂</span>
+    <b id="dropTitle">Click to choose a file</b>
+    <span class="note" id="dropNote">or drag your .html file here</span>
+    <input type="file" id="fFile" accept=".html,.htm,text/html">
+  </label>
+  <p class="note" style="margin:12px 0 0"><button type="button" class="linkbtn" id="pasteToggle">Paste the code instead</button></p>
+  <label id="lCode" hidden style="margin-top:12px">Game code<textarea class="code" id="fCode" spellcheck="false" placeholder="<!DOCTYPE html>…"></textarea></label>
+</section>
+
+<section class="card">
+  <h2><span class="num">3</span>Describe it</h2>
+  <p class="lead">This is what visitors see on the game’s card.</p>
+  <div class="fields">
+    <label>Name<input type="text" id="fName" maxlength="60" placeholder="e.g. Space Dodge"></label>
+    <label>Short description <small>One or two sentences</small><textarea id="fDesc" maxlength="300" placeholder="Dodge the asteroids and survive as long as you can."></textarea></label>
+    <label>How to play <small>Optional — the controls</small><input type="text" id="fCtl" maxlength="120" placeholder="Arrow keys to move, space to shoot"></label>
+    <label>Category <small>Optional</small><input type="text" id="fCat" list="catList" maxlength="30" placeholder="Arcade, Puzzle, Action…"><datalist id="catList"></datalist></label>
+  </div>
+</section>
+
+<style>
+.seg{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
+.rec{display:grid;gap:12px}
+.recbox{position:relative;aspect-ratio:16/10;background:var(--screen);border-radius:14px;overflow:hidden;border:4px solid var(--screen)}
+.recbox.live{border-color:var(--red)}
+.recbox iframe,.recbox video,.recbox img{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:contain;background:#fff}
+.recbox video,.recbox img{background:var(--screen)}
+.recbox .msg{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:#a6abbd;padding:20px}
+.badge{position:absolute;left:12px;top:12px;z-index:3;background:var(--red);color:#fff;font-weight:700;font-size:14px;padding:5px 12px;border-radius:999px;display:flex;gap:8px;align-items:center}
+.badge i{width:10px;height:10px;border-radius:50%;background:#fff;animation:blink 1s infinite}
+.badge.ok{background:var(--green)}
+.badge.ok i{display:none}
+@keyframes blink{50%{opacity:.2}}
+.count{position:absolute;inset:0;z-index:4;display:grid;place-items:center;font:700 120px Silkscreen,monospace;color:#fff;text-shadow:0 6px 0 rgba(0,0,0,.4);pointer-events:none}
+.swatches{display:flex;gap:8px;flex-wrap:wrap}
+.sw{width:44px;height:44px;border-radius:12px;padding:0;border:3px solid transparent;box-shadow:none}
+.sw[aria-pressed=true]{border-color:var(--ink)}
+.pane{display:grid;gap:12px}
+</style>
+<section class="card">
+  <h2><span class="num">4</span>Make a clip for the thumbnail</h2>
+  <p class="lead">A few seconds of gameplay that plays on the game’s card. Recording it here is the easiest way.</p>
+  <div class="seg" id="seg">
+    <button type="button" class="chip" data-m="keep" hidden>Keep current</button>
+    <button type="button" class="chip" data-m="record">● Record from the game</button>
+    <button type="button" class="chip" data-m="upload">Upload a video or GIF</button>
+    <button type="button" class="chip" data-m="picture">Use a picture</button>
+    <button type="button" class="chip" data-m="none">No clip</button>
   </div>
 
-  <section class="panel">
-    <h2 id="lTitle">Games</h2>
-    <div class="list" id="list"><div class="note">Connect to GitHub to manage your games.</div></div>
-  </section>
+  <div class="pane" data-p="keep"><div class="recbox" id="keepBox"></div><p class="note" style="margin:0">The game keeps its current thumbnail.</p></div>
+
+  <div class="pane rec" data-p="record">
+    <div class="recbox" id="recBox"><div class="msg" id="recMsg">Pick the game file in step 2 first — it will appear here.</div></div>
+    <div class="row">
+      <button type="button" class="primary" id="recBtn" disabled>● Record 6 seconds</button>
+      <button type="button" class="plain" id="recAgain" hidden>Record again</button>
+      <span class="note" id="recNote">After you click record, click into the game and play. Everything on screen is recorded.</span>
+    </div>
+  </div>
+
+  <div class="pane" data-p="upload">
+    <label>Video or GIF file <small>MP4, WebM or GIF — a few seconds is plenty</small><input type="file" id="fClip" accept="video/mp4,video/webm,image/gif"></label>
+    <div class="recbox" id="upBox" hidden></div>
+  </div>
+
+  <div class="pane" data-p="picture">
+    <label>Picture <small>PNG, JPG or WebP, ideally wide</small><input type="file" id="fImg" accept="image/png,image/jpeg,image/webp"></label>
+    <div class="recbox" id="picBox" hidden></div>
+  </div>
+
+  <div class="pane" data-p="none">
+    <p class="note" style="margin:0">The card shows a coloured tile with the game’s first letter. On computers, a live mini-version of the game plays when someone hovers over it.</p>
+    <div class="swatches" id="swatches"></div>
+  </div>
+</section>
+
+<style>
+.pub{display:grid;gap:12px;position:sticky;bottom:12px;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:16px 18px;box-shadow:0 10px 30px rgba(0,0,0,.12)}
+.pub .btn,.pub button.go{min-height:56px;font-size:19px}
+</style>
+<div class="pub">
+  <div class="row"><button class="go" id="fSave" type="submit">🚀 Publish game</button><button class="plain" id="fCancel" type="button" hidden>Cancel editing</button></div>
+  <div class="status" id="fStatus" role="status"></div>
+</div>
+</form>
+
+<style>
+.list{display:grid;gap:12px}
+.item{display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px;align-items:center;border:2px solid var(--line);border-radius:14px;padding:8px}
+.item .media{border-radius:10px;aspect-ratio:16/10}
+.item .media .tile{font-size:28px}
+.item b{display:block;font-size:16px}
+.item span{font-size:13px;color:var(--soft)}
+.item .row{grid-column:1/-1;gap:8px}
+.item .row>*{min-height:38px;padding:0 14px;font-size:14px;box-shadow:none}
+.item.confirm{border-color:var(--red)}
+.item.editing{border-color:var(--blue)}
+aside.card{position:sticky;top:84px}
+@media(max-width:960px){aside.card{position:static}}
+</style>
+<aside class="card">
+  <h2 id="lTitle">Your games</h2>
+  <p class="lead">Edit or remove games that are already on the site.</p>
+  <div class="list" id="list"></div>
+</aside>
+</div>
 </main>
 
-<footer><div class="wrap"><span class="px" style="color:#fff">My arcade</span><span>Your token stays in this browser and is only sent to api.github.com.</span></div></footer>
+<footer><div class="wrap"><span class="px" style="color:#fff">My arcade</span><span>Your token stays in this browser and is only sent to GitHub.</span></div></footer>
 
+<script src="common.js"></script>
 <script>
 {
+const {COLORS,esc,media,wire,safePath}=Arcade;
 const $=id=>document.getElementById(id);
-const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const COLORS=['#2442d6','#ff4d3d','#13a36b','#f08a1c','#8a3ffc','#14161f','#e0336f','#0f8fb8'];
 const store={get(k){try{return localStorage.getItem(k)}catch(_){return null}},set(k,v){try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(_){}}};
-let cfg=null,games=[],editing=null,color=COLORS[0],mode='file',busy=false;
+let cfg=null,games=[],editing=null,color=COLORS[0],thumbMode='record',busy=false;
+let gameText=null;      // HTML of the newly chosen game
+let previewText=null;   // HTML loaded in the recorder (new or existing)
+let clipBlob=null;      // recorded or uploaded clip
+let picBlob=null;
 
-// Prefill owner/repo from a github.io address
-{
-  const m=location.hostname.match(/^([\w-]+)\.github\.io$/i);
-  const saved=JSON.parse(store.get('arcade.cfg')||'{}');
-  $('cOwner').value=saved.owner||(m?m[1]:'');
-  $('cRepo').value=saved.repo||(m?(location.pathname.split('/').filter(Boolean)[0]||m[1]+'.github.io'):'');
-  if(m&&$('cRepo').value.endsWith('.html'))$('cRepo').value=m[1]+'.github.io';
-  $('cBranch').value=saved.branch||'main';
-  const t=store.get('arcade.token');if(t){$('cToken').value=t;$('cRemember').checked=true}
-}
-
-// Base64 helpers
+/* ---------- GitHub ---------- */
 const b64utf8=s=>{const b=new TextEncoder().encode(s);let o='';for(let i=0;i<b.length;i+=0x8000)o+=String.fromCharCode(...b.subarray(i,i+0x8000));return btoa(o)};
 const utf8b64=s=>new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\s/g,'')),c=>c.charCodeAt(0)));
-const fileB64=f=>new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(String(r.result).split(',')[1]);r.onerror=rej;r.readAsDataURL(f)});
-
-// GitHub API
+const blobB64=f=>new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(String(r.result).split(',')[1]);r.onerror=rej;r.readAsDataURL(f)});
 async function gh(path,opts={}){
   const url=`https://api.github.com/repos/${encodeURIComponent(cfg.owner)}/${encodeURIComponent(cfg.repo)}/contents/${path.split('/').map(encodeURIComponent).join('/')}`+(opts.method?'':`?ref=${encodeURIComponent(cfg.branch)}`);
-  const r=await fetch(url,{...opts,headers:{Authorization:'Bearer '+cfg.token,Accept:'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28',...(opts.body?{'Content-Type':'application/json'}:{})}});
+  const r=await fetch(url,{...opts,cache:'no-store',headers:{Authorization:'Bearer '+cfg.token,Accept:'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28',...(opts.body?{'Content-Type':'application/json'}:{})}});
   if(r.status===404&&!opts.method)return null;
-  if(!r.ok){let m='';try{m=(await r.json()).message}catch(_){}throw new Error(`GitHub ${r.status}${m?': '+m:''}`)}
+  if(!r.ok){let m='';try{m=(await r.json()).message}catch(_){}
+    const human={401:'The token was not accepted. Check that you copied all of it.',403:'The token doesn’t have permission. Set “Contents” to “Read and write”.',404:'Repository not found. Check the username and repository name, and that the token can access it.',409:'Someone else changed the repo at the same moment. Try again.'}[r.status];
+    throw new Error(human||`GitHub said ${r.status}${m?': '+m:''}`)}
   return r.status===204?null:r.json();
 }
 const getSha=async p=>(await gh(p))?.sha;
-async function put(path,b64,message){
-  const sha=await getSha(path);
-  return gh(path,{method:'PUT',body:JSON.stringify({message,content:b64,branch:cfg.branch,...(sha?{sha}:{})})});
-}
-async function del(path,message){
-  const sha=await getSha(path);if(!sha)return;
-  return gh(path,{method:'DELETE',body:JSON.stringify({message,sha,branch:cfg.branch})});
-}
-async function readGames(){
-  const f=await gh('games.json');
-  if(!f)return [];
-  try{const d=JSON.parse(utf8b64(f.content));return Array.isArray(d)?d:[]}catch(_){throw new Error('games.json is not valid JSON')}
-}
+async function put(path,b64,message){const sha=await getSha(path);return gh(path,{method:'PUT',body:JSON.stringify({message,content:b64,branch:cfg.branch,...(sha?{sha}:{})})})}
+async function del(path,message){if(!path)return;const sha=await getSha(path);if(sha)return gh(path,{method:'DELETE',body:JSON.stringify({message,sha,branch:cfg.branch})})}
+async function readGames(){const f=await gh('games.json');if(!f)return [];try{const d=JSON.parse(utf8b64(f.content));return Array.isArray(d)?d:[]}catch(_){throw new Error('games.json in your repo is broken (not valid JSON).')}}
 const writeGames=(list,msg)=>put('games.json',b64utf8(JSON.stringify(list,null,2)+'\n'),msg);
+async function readText(path){const f=await gh(path);return f?utf8b64(f.content):null}
 
-// Connect
+/* ---------- Step 1: connect ---------- */
+{
+  const m=location.hostname.match(/^([\w-]+)\.github\.io$/i);
+  let saved={};try{saved=JSON.parse(store.get('arcade.cfg')||'{}')}catch(_){}
+  $('cOwner').value=saved.owner||(m?m[1]:'');
+  const first=location.pathname.split('/').filter(Boolean)[0]||'';
+  $('cRepo').value=saved.repo||(m?(first&&!first.includes('.')?first:m[1]+'.github.io'):'');
+  $('cBranch').value=saved.branch||'main';
+  const t=store.get('arcade.token');if(t)$('cToken').value=t;
+}
 const cstatus=(t,k)=>{$('cStatus').textContent=t;$('cStatus').className='status'+(k?' '+k:'')};
+function stepDone(n){[...$('steps').children].forEach((li,i)=>li.classList.toggle('done',i<n))}
 $('conn').addEventListener('submit',async e=>{
   e.preventDefault();
   cfg={owner:$('cOwner').value.trim(),repo:$('cRepo').value.trim(),branch:$('cBranch').value.trim()||'main',token:$('cToken').value.trim()};
+  if(!cfg.owner||!cfg.repo||!cfg.token){cstatus('Fill in all three boxes.','err');return}
   store.set('arcade.cfg',JSON.stringify({owner:cfg.owner,repo:cfg.repo,branch:cfg.branch}));
-  store.set('arcade.token',$('cRemember').checked?cfg.token:null);
   cstatus('Connecting…');
-  try{games=await readGames();cstatus(`Connected to ${cfg.owner}/${cfg.repo}.`,'ok');$('form').hidden=false;render()}
-  catch(err){cfg=null;cstatus(err.message+' — check the owner, repo, branch and token.','err')}
+  try{
+    const r=await fetch(`https://api.github.com/repos/${encodeURIComponent(cfg.owner)}/${encodeURIComponent(cfg.repo)}`,{headers:{Authorization:'Bearer '+cfg.token,Accept:'application/vnd.github+json'}});
+    if(r.status===401)throw new Error('The token was not accepted. Check that you copied all of it.');
+    if(r.status===404)throw new Error('Repository not found. Check the username and repository name, and that the token can access it.');
+    games=await readGames();
+    store.set('arcade.token',$('cRemember').checked?cfg.token:null);
+    $('connCard').hidden=true;$('connOk').hidden=false;$('connName').textContent=`${cfg.owner}/${cfg.repo}`;
+    $('mainArea').hidden=false;stepDone(1);renderList();resetForm();
+  }catch(err){cfg=null;cstatus(err.message,'err')}
 });
-$('cForget').onclick=()=>{store.set('arcade.token',null);$('cToken').value='';$('cRemember').checked=false;cstatus('Token removed from this device.')};
+$('disconnect').onclick=()=>{store.set('arcade.token',null);cfg=null;$('cToken').value='';$('connCard').hidden=false;$('connOk').hidden=true;$('mainArea').hidden=true;cstatus('Disconnected. Your token was removed from this device.');stepDone(0)};
 
-// List
-function thumb(g){
-  const ok=/^covers\/[\w.-]+$/.test(g.cover||'');
-  return `<div class="th" style="${ok?`background-image:url('${esc(g.cover)}')`:`background:${COLORS.includes(g.color)?g.color:COLORS[0]}`}">${ok?'':esc((g.title||'?').charAt(0).toUpperCase())}</div>`;
-}
-function render(){
+/* ---------- Games list ---------- */
+function renderList(){
   const cats=[...new Set(games.map(g=>g.category).filter(Boolean))].sort();
   $('catList').innerHTML=cats.map(c=>`<option value="${esc(c)}">`).join('');
-  $('lTitle').textContent=`Games (${games.length})`;
+  $('lTitle').textContent=`Your games (${games.length})`;
   const sorted=[...games].sort((a,b)=>(b.added||0)-(a.added||0));
-  $('list').innerHTML=sorted.length?sorted.map(g=>`<div class="item" data-id="${esc(g.id)}">${thumb(g)}<div class="n"><b>${esc(g.title)}</b><span>${esc(g.category||'No category')} · ${esc(g.file)}</span></div><a class="btn plain" href="${esc(g.file)}" target="_blank" rel="noopener" style="min-height:40px;padding:0 12px">Open</a><button class="plain" data-act="edit">Edit</button><button class="danger" data-act="del">Delete</button></div>`).join(''):'<div class="note">No games yet. Add your first one.</div>';
+  $('list').innerHTML=sorted.length?sorted.map(g=>`<div class="item${editing?.id===g.id?' editing':''}" data-id="${esc(g.id)}"><div class="media" data-file="${esc(g.file)}">${media(g)}</div><div><b>${esc(g.title)}</b><span>${esc(g.category||'No category')}</span></div><div class="row"><a class="btn plain" href="play.html?g=${encodeURIComponent(g.id)}" target="_blank" rel="noopener">Play</a><button type="button" class="primary" data-act="edit">Edit</button><button type="button" class="danger" data-act="del">Delete</button></div></div>`).join(''):'<p class="note">No games yet. Add your first one with the steps on this page.</p>';
+  wire($('list'));
 }
 $('list').addEventListener('click',async e=>{
   const b=e.target.closest('button');if(!b||busy)return;
-  const row=b.closest('.item');const g=games.find(x=>x.id===row?.dataset.id);if(!g&&b.dataset.act!=='no')return;
-  if(b.dataset.act==='edit')startEdit(g);
-  if(b.dataset.act==='del'){row.classList.add('confirm');row.innerHTML=`<div class="n"><b>Delete “${esc(g.title)}”?</b><span>Removes the game file from the repo too.</span></div><button class="danger" data-act="yes">Delete</button><button class="plain" data-act="no">Keep</button>`}
-  if(b.dataset.act==='no')render();
-  if(b.dataset.act==='yes'){
+  const row=b.closest('.item');const g=games.find(x=>x.id===row?.dataset.id);
+  if(b.dataset.act==='edit'&&g)startEdit(g);
+  if(b.dataset.act==='del'&&g){row.classList.add('confirm');row.querySelector('.row').innerHTML=`<span style="flex:1;font-weight:600">Delete “${esc(g.title)}” for good?</span><button type="button" class="danger" data-act="yes">Yes, delete</button><button type="button" class="plain" data-act="no">Keep it</button>`}
+  if(b.dataset.act==='no')renderList();
+  if(b.dataset.act==='yes'&&g){
     busy=true;b.disabled=true;b.textContent='Deleting…';
     try{
       const list=(await readGames()).filter(x=>x.id!==g.id);
       await writeGames(list,`Remove game: ${g.title}`);
-      await del(g.file,`Delete ${g.file}`);
-      if(g.cover)await del(g.cover,`Delete ${g.cover}`).catch(()=>{});
-      games=list;if(editing?.id===g.id)resetForm();render();status(`Deleted “${g.title}”.`,'ok');
-    }catch(err){status('Could not delete: '+err.message,'err');render()}
+      for(const p of [g.file,g.clip,g.cover])await del(p,`Delete ${p}`).catch(()=>{});
+      games=list;if(editing?.id===g.id)resetForm();renderList();status(`Deleted “${g.title}”.`,'ok');
+    }catch(err){status('Could not delete: '+err.message,'err');renderList()}
     busy=false;
   }
 });
 
-// Form
+/* ---------- Step 2: game file ---------- */
+function setGame(text,name){
+  gameText=text;previewText=text;
+  $('drop').classList.add('has');$('dropIcon').textContent='✅';$('dropTitle').textContent=name||'Code pasted';$('dropNote').textContent='Click to choose a different file';
+  const t=(text.match(/<title[^>]*>([^<]*)<\/title>/i)||[])[1];
+  if(t&&!$('fName').value.trim())$('fName').value=t.trim().slice(0,60);
+  loadRecorder();
+}
+async function pickFile(f){
+  if(!f)return;
+  if(!/\.html?$/i.test(f.name)){status('That isn’t an .html file. Pick the game’s .html file.','err');return}
+  setGame(await f.text(),f.name);status('');
+}
+$('fFile').addEventListener('change',()=>pickFile($('fFile').files[0]));
+for(const ev of ['dragenter','dragover'])$('drop').addEventListener(ev,e=>{e.preventDefault();$('drop').classList.add('over')});
+for(const ev of ['dragleave','drop'])$('drop').addEventListener(ev,e=>{e.preventDefault();$('drop').classList.remove('over')});
+$('drop').addEventListener('drop',e=>pickFile(e.dataTransfer.files[0]));
+$('pasteToggle').onclick=()=>{const h=$('lCode').hidden;$('lCode').hidden=!h;$('pasteToggle').textContent=h?'Hide the code box':'Paste the code instead';if(h)$('fCode').focus()};
+let pasteT;$('fCode').addEventListener('input',()=>{clearTimeout(pasteT);pasteT=setTimeout(()=>{if($('fCode').value.trim())setGame($('fCode').value,'')},600)});
+
+/* ---------- Step 4: clip ---------- */
 $('swatches').innerHTML=COLORS.map(c=>`<button type="button" class="sw" style="background:${c}" data-col="${c}" aria-label="Colour ${c}" aria-pressed="${c===color}"></button>`).join('');
 const paintSw=()=>{for(const s of $('swatches').children)s.setAttribute('aria-pressed',s.dataset.col===color)};
 $('swatches').addEventListener('click',e=>{const b=e.target.closest('[data-col]');if(b){color=b.dataset.col;paintSw()}});
-function setMode(m){mode=m;$('tFile').setAttribute('aria-pressed',m==='file');$('tCode').setAttribute('aria-pressed',m==='code');$('lFile').hidden=m!=='file';$('lCode').hidden=m!=='code'}
-$('tFile').onclick=()=>setMode('file');$('tCode').onclick=()=>setMode('code');
+function setThumb(m){
+  thumbMode=m;
+  for(const b of $('seg').children)b.setAttribute('aria-pressed',b.dataset.m===m);
+  for(const p of document.querySelectorAll('.pane'))p.hidden=p.dataset.p!==m;
+}
+$('seg').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(b)setThumb(b.dataset.m)});
+
+function loadRecorder(){
+  if(recording)return;
+  clipBlob=thumbMode==='record'?null:clipBlob;
+  const box=$('recBox');box.classList.remove('live');
+  if(!previewText){box.innerHTML='<div class="msg">Pick the game file in step 2 first — it will appear here.</div>';$('recBtn').disabled=true;return}
+  box.innerHTML='';const f=document.createElement('iframe');f.title='Game preview';f.srcdoc=previewText;box.appendChild(f);
+  $('recBtn').disabled=false;$('recBtn').hidden=false;$('recAgain').hidden=true;
+  $('recNote').textContent='After you click record, click into the game and play. Everything on screen is recorded.';
+}
+let recording=false;
+$('recBtn').onclick=async()=>{
+  const f=$('recBox').querySelector('iframe');if(!f||recording)return;
+  let canvas=null;
+  try{canvas=[...f.contentDocument.querySelectorAll('canvas')].sort((a,b)=>b.width*b.height-a.width*a.height)[0]}catch(_){}
+  if(!canvas||!canvas.captureStream||!window.MediaRecorder){
+    $('recNote').textContent=!canvas?'This game doesn’t draw on a canvas, so it can’t be recorded here. Use “Upload a video or GIF” or “Use a picture” instead.':'Your browser can’t record here. Try Chrome or Edge, or upload a clip instead.';
+    return;
+  }
+  recording=true;$('recBtn').disabled=true;
+  const box=$('recBox');
+  for(const n of [3,2,1]){box.insertAdjacentHTML('beforeend',`<div class="count">${n}</div>`);$('recNote').textContent='Get ready — click the game and start playing!';await new Promise(r=>setTimeout(r,800));box.querySelector('.count')?.remove()}
+  const type=['video/webm;codecs=vp9','video/webm;codecs=vp8','video/webm','video/mp4'].find(t=>MediaRecorder.isTypeSupported(t))||'';
+  const stream=canvas.captureStream(30);const rec=new MediaRecorder(stream,type?{mimeType:type,videoBitsPerSecond:2500000}:{});
+  const parts=[];rec.ondataavailable=e=>{if(e.data.size)parts.push(e.data)};
+  box.classList.add('live');box.insertAdjacentHTML('beforeend','<div class="badge" id="recBadge"><i></i>Recording 6</div>');
+  rec.start(250);
+  for(let s=5;s>=0;s--){await new Promise(r=>setTimeout(r,1000));const bd=$('recBadge');if(bd)bd.lastChild.textContent='Recording '+s}
+  await new Promise(r=>{rec.onstop=r;rec.stop()});stream.getTracks().forEach(t=>t.stop());
+  recording=false;
+  clipBlob=new Blob(parts,{type:(rec.mimeType||type||'video/webm').split(';')[0]});
+  box.classList.remove('live');box.innerHTML='';
+  const v=document.createElement('video');v.src=URL.createObjectURL(clipBlob);v.muted=true;v.loop=true;v.playsInline=true;v.autoplay=true;box.appendChild(v);v.play().catch(()=>{});
+  box.insertAdjacentHTML('beforeend','<div class="badge ok">✓ This clip will be used</div>');
+  $('recBtn').hidden=true;$('recAgain').hidden=false;$('recNote').textContent='Happy with it? Press Publish. Not quite? Record again.';
+};
+$('recAgain').onclick=()=>{clipBlob=null;loadRecorder()};
+
+function previewInto(box,blob){
+  box.hidden=false;box.innerHTML='';
+  const url=URL.createObjectURL(blob);
+  const el=blob.type.startsWith('video/')?Object.assign(document.createElement('video'),{src:url,muted:true,loop:true,playsInline:true,autoplay:true}):Object.assign(document.createElement('img'),{src:url,alt:''});
+  box.appendChild(el);el.play?.().catch(()=>{});
+}
+$('fClip').addEventListener('change',()=>{const f=$('fClip').files[0];if(!f)return;if(!/^(video\/(mp4|webm)|image\/gif)$/.test(f.type)){status('Pick an MP4, WebM or GIF file.','err');return}if(f.size>25e6){status('That clip is very big. Try one under 25 MB.','err');return}clipBlob=f;previewInto($('upBox'),f);status('')});
+$('fImg').addEventListener('change',()=>{const f=$('fImg').files[0];if(!f)return;picBlob=f;previewInto($('picBox'),f)});
+
+/* ---------- Form ---------- */
 function status(t,k){$('fStatus').textContent=t;$('fStatus').className='status'+(k?' '+k:'')}
 function resetForm(){
-  editing=null;$('form').reset();setMode('file');color=COLORS[0];paintSw();
-  $('fTitle').textContent='Add a game';$('fSave').textContent='Add game';$('fCancel').hidden=true;$('fileNote').textContent='One self-contained .html file';
+  editing=null;gameText=null;previewText=null;clipBlob=null;picBlob=null;
+  $('form').reset();$('fCode').value='';$('lCode').hidden=true;$('pasteToggle').textContent='Paste the code instead';
+  $('drop').classList.remove('has');$('dropIcon').textContent='📂';$('dropTitle').textContent='Click to choose a file';$('dropNote').textContent='or drag your .html file here';
+  $('h2File').lastChild.textContent='Pick the game file';$('leadFile').textContent='Choose the .html file of your game. It works best when everything is in that one file.';
+  for(const id of ['upBox','picBox'])$(id).hidden=true;
+  $('seg').querySelector('[data-m=keep]').hidden=true;
+  color=COLORS[0];paintSw();setThumb('record');loadRecorder();
+  $('fSave').textContent='🚀 Publish game';$('fCancel').hidden=true;renderList();
 }
 $('fCancel').onclick=()=>{resetForm();status('')};
-function startEdit(g){
-  editing=g;$('fName').value=g.title||'';$('fDesc').value=g.description||'';$('fCat').value=g.category||'';
-  color=COLORS.includes(g.color)?g.color:COLORS[0];paintSw();setMode('file');
-  $('fTitle').textContent='Edit “'+g.title+'”';$('fSave').textContent='Save changes';$('fCancel').hidden=false;
-  $('fileNote').textContent='Leave empty to keep the current file ('+g.file+')';status('');
-  $('form').scrollIntoView({behavior:'smooth',block:'start'});$('fName').focus({preventScroll:true});
+async function startEdit(g){
+  resetForm();editing=g;
+  $('fName').value=g.title||'';$('fDesc').value=g.description||'';$('fCtl').value=g.controls||'';$('fCat').value=g.category||'';
+  color=COLORS.includes(g.color)?g.color:COLORS[0];paintSw();
+  $('h2File').lastChild.textContent='Replace the game file (optional)';$('leadFile').textContent=`Leave this alone to keep the current file (${g.file}).`;
+  const keep=$('seg').querySelector('[data-m=keep]');keep.hidden=false;
+  $('keepBox').innerHTML=`<div class="media" style="position:absolute;inset:0" data-file="${esc(g.file)}">${media(g)}</div>`;wire($('keepBox'));
+  setThumb('keep');
+  $('fSave').textContent='💾 Save changes';$('fCancel').hidden=false;renderList();
+  status(`Editing “${g.title}”.`);
+  document.querySelector('.form').scrollIntoView({behavior:'smooth',block:'start'});
+  try{previewText=await fetch(g.file,{cache:'no-cache'}).then(r=>r.ok?r.text():null)}catch(_){}
+  if(!previewText)try{previewText=await readText(g.file)}catch(_){}
+  if(editing===g)loadRecorder();
 }
 const slugify=s=>s.toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,40)||'game';
+const extOf=t=>({'video/webm':'webm','video/mp4':'mp4','image/gif':'gif','image/png':'png','image/jpeg':'jpg','image/webp':'webp'})[t]||'bin';
 
 $('form').addEventListener('submit',async e=>{
   e.preventDefault();if(!cfg||busy)return;
-  const title=$('fName').value.trim();if(!title){status('Give the game a title.','err');return}
-  let gameB64=null;
-  if(mode==='file'&&$('fFile').files[0])gameB64=await fileB64($('fFile').files[0]);
-  if(mode==='code'&&$('fCode').value.trim())gameB64=b64utf8($('fCode').value);
-  if(!editing&&!gameB64){status(mode==='file'?'Choose an .html file.':'Paste the game’s HTML code.','err');return}
-  const img=$('fImg').files[0];
+  const title=$('fName').value.trim();
+  if(!editing&&!gameText){status('Step 2: pick the game’s .html file first.','err');return}
+  if(!title){status('Step 3: give the game a name.','err');$('fName').focus();return}
+  if(thumbMode==='record'&&!clipBlob&&!confirmNoClip()){return}
+  if(thumbMode==='upload'&&!clipBlob){status('Step 4: choose a video or GIF, or pick another option.','err');return}
+  if(thumbMode==='picture'&&!picBlob){status('Step 4: choose a picture, or pick another option.','err');return}
   busy=true;$('fSave').disabled=true;
   try{
-    let list=await readGames();
-    let g;
-    if(editing){g={...(list.find(x=>x.id===editing.id)||editing)}}
-    else{
-      let slug=slugify(title),n=2;const taken=new Set(list.map(x=>x.id));
-      while(taken.has(slug))slug=slugify(title)+'-'+n++;
-      g={id:slug,file:`games/${slug}.html`,added:Date.now()};
+    let list=await readGames();let g;
+    if(editing)g={...(list.find(x=>x.id===editing.id)||editing)};
+    else{let slug=slugify(title),n=2;const taken=new Set(list.map(x=>x.id));while(taken.has(slug))slug=slugify(title)+'-'+n++;g={id:slug,file:`games/${slug}.html`,added:Date.now()}}
+    Object.assign(g,{title,description:$('fDesc').value.trim(),controls:$('fCtl').value.trim(),category:$('fCat').value.trim(),color});
+    const drop=[];
+    if(gameText){status('Saving the game file… (1/3)');await put(g.file,b64utf8(gameText),`${editing?'Update':'Add'} game: ${title}`)}
+    status('Saving the thumbnail… (2/3)');
+    if((thumbMode==='record'||thumbMode==='upload')&&clipBlob){
+      const p=`clips/${g.id}.${extOf(clipBlob.type)}`;await put(p,await blobB64(clipBlob),`Clip for ${title}`);
+      if(g.clip&&g.clip!==p)drop.push(g.clip);g.clip=p;
     }
-    Object.assign(g,{title,description:$('fDesc').value.trim(),category:$('fCat').value.trim(),color});
-    if(gameB64){status('Uploading game file…');await put(g.file,gameB64,`${editing?'Update':'Add'} game: ${title}`)}
-    if(img){
-      const ext=({'image/png':'png','image/jpeg':'jpg','image/gif':'gif','image/webp':'webp'})[img.type]||'png';
-      const path=`covers/${g.id}.${ext}`;
-      status('Uploading cover…');await put(path,await fileB64(img),`Cover for ${title}`);
-      if(g.cover&&g.cover!==path)await del(g.cover,`Delete old cover ${g.cover}`).catch(()=>{});
-      g.cover=path;
+    if(thumbMode==='picture'&&picBlob){
+      const p=`covers/${g.id}.${extOf(picBlob.type)}`;await put(p,await blobB64(picBlob),`Picture for ${title}`);
+      if(g.cover&&g.cover!==p)drop.push(g.cover);if(g.clip)drop.push(g.clip);g.cover=p;delete g.clip;
     }
-    status('Updating game list…');
-    list=await readGames();
-    const i=list.findIndex(x=>x.id===g.id);if(i>=0)list[i]=g;else list.push(g);
+    if(thumbMode==='none'){if(g.clip)drop.push(g.clip);if(g.cover)drop.push(g.cover);delete g.clip;delete g.cover}
+    status('Updating the game list… (3/3)');
+    list=await readGames();const i=list.findIndex(x=>x.id===g.id);if(i>=0)list[i]=g;else list.push(g);
     await writeGames(list,`${editing?'Update':'Add'} game: ${title}`);
-    games=list;const was=!!editing;resetForm();render();
-    status(was?`Saved “${title}”.`:`Added “${title}”. It’ll be live in about a minute.`,'ok');
+    for(const p of drop)await del(p,`Remove old ${p}`).catch(()=>{});
+    games=list;const was=!!editing;resetForm();
+    status(was?`✓ Saved “${title}”. The site updates in about a minute.`:`✓ “${title}” is published! It shows up on the site in about a minute.`,'ok');
+    stepDone(1);
   }catch(err){status('Something went wrong: '+err.message,'err')}
   busy=false;$('fSave').disabled=false;
 });
+let noClipOk=false;
+function confirmNoClip(){
+  if(noClipOk){noClipOk=false;return true}
+  noClipOk=true;status('You haven’t recorded a clip yet. Press Publish again to publish without one, or record a clip first.','err');
+  setTimeout(()=>noClipOk=false,8000);return false;
+}
+// progress pills
+$('form').addEventListener('input',()=>{if(!cfg)return;let n=1;if(gameText||editing)n=2;if(n===2&&$('fName').value.trim())n=3;stepDone(n)});
 
+setThumb('record');
 if($('cToken').value&&$('cOwner').value&&$('cRepo').value)$('conn').requestSubmit();
 }
 </script>

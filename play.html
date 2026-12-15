@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Play · My arcade</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+body{display:flex;flex-direction:column;min-height:100vh}
+.stage{background:var(--screen);color:#fff;padding:20px 0 28px}
+.ghead{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.ghead h1{font-size:clamp(24px,4vw,36px);margin-right:auto}
+.frame{position:relative;background:#000;border-radius:14px;overflow:hidden;border:4px solid var(--blue);height:min(74vh,720px)}
+.frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#fff}
+.frame:fullscreen{border:0;border-radius:0;height:100%}
+.clickme{position:absolute;inset:0;display:grid;place-items:center;background:rgba(5,7,15,.6);z-index:2;border:0;border-radius:0;color:#fff;width:100%;font:700 20px Rubik,sans-serif}
+.clickme span{background:var(--sun);color:#14161f;padding:14px 26px;border-radius:999px;box-shadow:0 4px 0 #c9a21d}
+.info{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:28px;padding-block:32px}
+.info p{margin:0 0 10px;font-size:17px;max-width:60ch}
+.htp{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:18px}
+.htp h2{font-size:18px;margin-bottom:8px}
+.htp p{font-size:16px;margin:0;color:var(--soft)}
+.tagline{color:var(--soft);font-size:15px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.tagline b{background:var(--line);color:var(--ink);border-radius:999px;padding:2px 10px;font-size:13px}
+.more h2{font-size:24px;margin-bottom:16px}
+.mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:18px;padding-bottom:56px}
+.mgrid a{background:var(--card);border:2px solid var(--line);border-radius:14px;overflow:hidden;text-decoration:none}
+.mgrid a div.t{padding:12px 14px;font-family:Silkscreen,monospace;font-weight:700}
+@media(max-width:760px){.info{grid-template-columns:1fr}.frame{height:62vh}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="logo px" href="./"><svg viewBox="0 0 10 10" shape-rendering="crispEdges" aria-hidden="true"><rect x="1" y="1" width="8" height="6" fill="#ffd23f"/><rect x="2" y="2" width="6" height="4" fill="#0b0e18"/><rect x="3" y="3" width="1" height="1" fill="#6ef0a5"/><rect x="6" y="4" width="1" height="1" fill="#ff4d3d"/><rect x="2" y="7" width="6" height="2" fill="#ff4d3d"/></svg>My arcade</a>
+  <a class="navlink" href="./#games">All games</a>
+</div></header>
+
+<section class="stage"><div class="wrap">
+  <div class="ghead">
+    <a class="btn ghost" href="./">← Back</a>
+    <h1 id="title">Loading…</h1>
+    <button class="ghost" id="restart">↻ Restart</button>
+    <button class="sun" id="full">⛶ Fullscreen</button>
+  </div>
+  <div class="frame" id="frame">
+    <button class="clickme" id="clickme"><span>▶ Click to play</span></button>
+    <iframe id="game" title="Game" allow="fullscreen; autoplay; gamepad"></iframe>
+  </div>
+</div></section>
+
+<main class="wrap">
+  <div class="info">
+    <div><p id="desc"></p><div class="tagline" id="meta"></div></div>
+    <div class="htp" id="htp" hidden><h2>How to play</h2><p id="controls"></p></div>
+  </div>
+  <section class="more" id="more" hidden><h2>More games</h2><div class="mgrid" id="mgrid"></div></section>
+</main>
+
+<footer><div class="wrap"><span class="px" style="color:#fff">My arcade</span><a id="raw" href="#">Open this game on its own page</a></div></footer>
+
+<script src="common.js"></script>
+<script>
+{
+const {esc,media,wire,load}=Arcade;
+const $=id=>document.getElementById(id);
+const id=new URLSearchParams(location.search).get('g');
+let game=null;
+
+load().then(list=>{
+  game=list.find(g=>g.id===id);
+  if(!game){$('title').textContent='Game not found';$('clickme').innerHTML='<span>Back to all games</span>';$('clickme').onclick=()=>location.href='./';return}
+  document.title=game.title+' · My arcade';
+  $('title').textContent=game.title;
+  $('desc').textContent=game.description||'';
+  $('meta').innerHTML=(game.category?`<b>${esc(game.category)}</b>`:'')+(game.added?`<span>Added ${esc(new Date(game.added).toLocaleDateString())}</span>`:'');
+  if(game.controls){$('controls').textContent=game.controls;$('htp').hidden=false}
+  $('raw').href=game.file;
+  $('game').src=game.file;
+  const others=list.filter(g=>g.id!==game.id).slice(0,4);
+  if(others.length){
+    $('mgrid').innerHTML=others.map(g=>`<a href="play.html?g=${encodeURIComponent(g.id)}"><div class="media" data-file="${esc(g.file)}">${media(g)}</div><div class="t">${esc(g.title)}</div></a>`).join('');
+    $('more').hidden=false;wire($('mgrid'));
+  }
+}).catch(()=>{$('title').textContent='Couldn’t load the game'});
+
+const focusGame=()=>{$('clickme').hidden=true;try{$('game').focus();$('game').contentWindow.focus()}catch(_){}};
+$('clickme').onclick=()=>{if(game)focusGame()};
+$('restart').onclick=()=>{if(!game)return;$('game').src='about:blank';setTimeout(()=>{$('game').src=game.file;$('clickme').hidden=false},50)};
+$('full').onclick=()=>{
+  const f=$('frame');
+  const p=document.fullscreenElement?document.exitFullscreen():(f.requestFullscreen||f.webkitRequestFullscreen)?.call(f);
+  p?.catch?.(()=>{});focusGame();
+};
+document.addEventListener('fullscreenchange',()=>{$('full').textContent=document.fullscreenElement?'✕ Exit fullscreen':'⛶ Fullscreen'});
+}
+</script>
+</body>
+</html>

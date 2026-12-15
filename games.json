@@ -7,5 +7,14 @@
     "description": "Eat the red squares, grow longer, don't bite yourself. Arrow keys or swipe.",
     "category": "Arcade",
     "color": "#13a36b"
+  },
+  {
+    "id": "ragdoll-rumble",
+    "file": "games/ragdoll-rumble.html",
+    "added": 1797326646010,
+    "title": "Ragdoll rumble",
+    "description": "Ragdoll fighting game",
+    "category": "Action",
+    "color": "#ff4d3d"
   }
 ]
